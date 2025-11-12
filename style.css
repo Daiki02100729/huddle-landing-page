@@ -1,0 +1,230 @@
+/* base */
+
+:root {
+  /* primary */
+  --purple-700: hsl(257, 40%, 49%);
+  --magenta-400: hsl(300, 69%, 71%);
+  --white: #fff;
+
+  /* font */
+  --ff-heading: "Poppins", system-ui, sans-serif, -apple-system;
+  --ff-body: "Open Sans", sans-serif, system-ui, -apple-system;
+  --ff--weight: 400;
+}
+
+/* reset */
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: var(--purple-700);
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--white);
+  min-height: 100dvh;
+  background: transparent;
+  position: relative;
+  font-weight: var(--ff--weight);
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 50dvh;
+  background: url(images/bg-mobile.svg) no-repeat top center / cover;
+  z-index: -1;
+}
+
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 3rem;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+}
+
+.hero {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+picture img {
+  display: block;
+  width: clamp(260px, 80vw, 360px);
+  height: auto;
+  margin-inline: auto;
+  margin-block: 4rem;
+}
+
+.hero h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  text-align: center;
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+/* button */
+
+.access {
+  text-align: center;
+}
+
+button {
+  display: inline-block;
+  background: var(--white);
+  color: var(--purple-700);
+  font-weight: 400;
+  width: auto;
+  font-size: 1rem;
+  padding: 0.9rem 6rem;
+  border-radius: 999px;
+}
+
+/* footer */
+
+.site-footer {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.sns {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.icon {
+  --size: 40px;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid var(--white);
+  border-radius: 999px;
+}
+
+.icon::before {
+  content: "";
+  width: 50%;
+  height: 50%;
+  background: var(--white);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* facebook */
+
+.icon-fb::before {
+  mask-image: url("data:image/svg+xml,%3Csvg fill='white' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M279.14 288l14.22-92.66h-88.91V127.31c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S269.91 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z'/%3E%3C/svg%3E");
+}
+
+/* Twitter */
+.icon-tw::before {
+  mask-image: url("data:image/svg+xml,%3Csvg fill='white' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 32.965 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z'/%3E%3C/svg%3E");
+}
+
+/* Instagram */
+.icon-ig::before {
+  mask-image: url("data:image/svg+xml,%3Csvg fill='white' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm146.4-26.1c0 14.9-12 26.8-26.8 26.8s-26.8-12-26.8-26.8 12-26.8 26.8-26.8 26.8 12 26.8 26.8zM398.8 80c-11.2-29.7-32.8-53.3-62.5-64.5C307.5 0 224.1 0 224.1 0S140.7 0 111 15.5C81.3 26.7 59.7 50.3 48.9 80 33.4 109.7 33.4 161.1 33.4 255.9s0 146.2 15.5 175.9c11.2 29.7 32.8 53.3 62.5 64.5C140.7 512 224.1 512 224.1 512s83.4 0 112.3-15.5c29.7-11.2 51.3-34.8 62.5-64.5 15.5-29.7 15.5-81.1 15.5-175.9s0-146.2-15.5-175.9z'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 1000px) {
+  body::before {
+    height: 100dvh;
+    background: url(images/bg-desktop.svg) no-repeat top center / cover;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    text-align: left;
+    gap: clamp(2rem, 5vw, 5rem);
+
+  }
+
+  .hero h2,
+  .hero p,
+  .access {
+    text-align: left;
+    grid-column: 2;
+  }
+
+  picture {
+    grid-column: 1;
+  }
+
+
+  picture img {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    margin-inline: 0;
+    transform: translateX(-20px);
+  }
+
+  .hero h2 {
+    font-family: var(--ff-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    margin-bottom: .6rem;
+  }
+
+  .hero p {
+    max-width: 46ch;
+    margin-bottom: 1.2rem;
+  }
+
+  .sns {
+    justify-content: flex-end;
+    padding-right: 4rem;
+  }
+}
+
+
+
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: #000;
+}
